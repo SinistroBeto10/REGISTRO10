@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REGISTRO 10 - Confeitaria</title>
+    <style>
+        /* ESTILO NEUBRUTALISTA */
+        :root {
+            --bg-body: #fdfcf0;
+            --bg-card: #ffffff;
+            --text-main: #000000;
+            --border-width: 3px;
+            --accent-yellow: #ffde59;
+            --accent-blue: #5ce1e6;
+            --accent-green: #7ed957;
+            --accent-red: #ff6b6b;
+            --shadow: 5px 5px 0px #000000;
+        }
+
+        body.dark-mode {
+            --bg-body: #1a1a1a;
+            --bg-card: #2d2d2d;
+            --text-main: #ffffff;
+            --accent-yellow: #facc15;
+            --accent-blue: #3b82f6;
+            --shadow: 5px 5px 0px #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif, Arial;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background 0.3s;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 550px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h1 { font-weight: 900; text-transform: uppercase; font-size: 28px; margin: 0; }
+
+        .section {
+            background-color: var(--bg-card);
+            border: var(--border-width) solid black;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 550px;
+            padding: 20px;
+            margin-bottom: 35px;
+            box-sizing: border-box;
+            box-shadow: var(--shadow);
+        }
+
+        h2 { 
+            font-size: 18px; 
+            margin: 0 0 15px 0; 
+            text-transform: uppercase; 
+            background: var(--accent-yellow);
+            display: inline-block;
+            padding: 5px 15px;
+            border: 2px solid black;
+            border-radius: 8px;
+            color: black;
+            box-shadow: 2px 2px 0px black;
+        }
+
+        /* GRID DE LOJAS */
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .store-item {
+            background-color: var(--accent-blue);
+            height: 90px;
+            border: 2px solid black;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 800;
+            color: black;
+            box-shadow: 3px 3px 0px black;
+            transition: 0.1s;
+            overflow: hidden;
+            padding: 5px;
+            text-align: center;
+        }
+
+        .store-item img {
+            width: 45px;
+            height: 45px;
+            object-fit: contain;
+            margin-bottom: 4px;
+            border-radius: 4px;
+        }
+
+        .store-item:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px black; }
+        .store-item.done { background-color: #e0e0e0; opacity: 0.5; box-shadow: none; transform: translate(2px, 2px); }
+
+        /* FINANCEIRO */
+        .financial-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .financial-item { 
+            padding: 10px;
+            border: 2px solid black;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 900;
+            background: #fff;
+            color: black;
+            text-align: center;
+        }
+
+        /* TABELAS */
+        .table-container { overflow-x: auto; margin: 15px 0; border: 2px solid black; border-radius: 10px; background: white; }
+        table { width: 100%; border-collapse: collapse; font-size: 11px; color: black; }
+        th { background: #eeeeee; border-bottom: 2px solid black; padding: 10px; font-weight: 800; text-transform: uppercase; }
+        td { border-bottom: 1px solid #000; padding: 8px; border-right: 1px solid #000; text-align: center; }
+        
+        input, select { 
+            width: 90%; 
+            border: 2px solid black; 
+            background: #f9f9f9; 
+            padding: 5px; 
+            border-radius: 6px; 
+            font-weight: bold;
+            font-family: inherit;
+        }
+
+        /* BOTÕES */
+        button {
+            background-color: var(--accent-yellow);
+            border: 2px solid black;
+            border-radius: 12px;
+            padding: 12px 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px black;
+            transition: 0.1s;
+            margin: 5px;
+        }
+
+        button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0px black; }
+        .btn-full { width: 100%; margin: 10px 0; background-color: var(--accent-blue); box-sizing: border-box; }
+        .btn-register { background-color: var(--accent-green); width: 100%; margin-top: 15px; }
+
+        .perda-box {
+            border: 2px solid black;
+            background: var(--accent-red);
+            color: white;
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 900;
+            margin-top: 15px;
+            box-shadow: 3px 3px 0px black;
+        }
+
+        /* MODAL */
+        #modalLoja {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border: 4px solid black;
+            padding: 25px;
+            z-index: 1000;
+            border-radius: 20px;
+            box-shadow: 15px 15px 0px black;
+            width: 320px;
+            color: black;
+        }
+
+        #modalLoja label { font-weight: 800; font-size: 12px; display: block; margin-bottom: 5px; }
+        #modalLoja input { width: 100%; margin-bottom: 15px; box-sizing: border-box; }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+
+        hr { border: none; border-top: 3px dashed black; margin: 25px 0; }
+        .logo-preview-circle { width: 60px; height: 60px; object-fit: contain; border: 3px solid black; border-radius: 50%; background: white; margin: 10px auto; display: block;}
+    </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- MODAL PARA CADASTRAR LOJA -->
+    <div id="modalLoja">
+        <h3 style="margin-top:0; text-transform: uppercase; font-weight: 900;">Nova Loja</h3>
+        <label>Nome da Loja:</label>
+        <input type="text" id="lojaNome" placeholder="Ex: Doce Vida">
+        <label>Colaboradores:</label>
+        <input type="text" id="lojaPessoas" placeholder="Ex: João, Maria">
+        <label>Logo da Empresa:</label>
+        <input type="file" id="lojaLogo" accept="image/*">
+        <button onclick="salvarNovaLoja()" style="width:100%; background: var(--accent-green);">Cadastrar</button>
+        <button onclick="fecharModal()" style="width:100%; background: var(--accent-red); margin-top:10px;">Cancelar</button>
+    </div>
+
+    <div class="header">
+        <h1>REGISTRO 10</h1>
+        <div style="font-weight: 900; font-size: 12px; display: flex; align-items: center; gap: 8px;">
+            CLARO <input type="checkbox" id="themeToggle" onchange="toggleTheme()" style="width: auto; cursor: pointer;"> ESCURO
+        </div>
+    </div>
+
+    <!-- 1. LOJAS ATENDIDAS -->
+    <div class="section">
+        <h2>Lojas Atendidas</h2>
+        <div id="gridLojas" class="store-grid">
+            <!-- Lojas aparecem aqui -->
+        </div>
+
+        <h2>Últimos Valores</h2>
+        <div class="financial-row">
+            <div class="financial-item">GASTO<br><span id="curGasto">R$ 0,00</span></div>
+            <div class="financial-item">GANHO<br><span id="curGanho">R$ 0,00</span></div>
+            <div class="financial-item">LUCRO<br><span id="curLucro">R$ 0,00</span></div>
+        </div>
+        <button class="btn-register" onclick="registrarTotaisAno()">Finalizar Produção / Venda</button>
+
+        <hr>
+        <h2>Resumo Acumulado 2026</h2>
+        <div class="financial-row">
+            <div class="financial-item">GASTO<br><span id="accGasto">R$ 0,00</span></div>
+            <div class="financial-item">GANHO<br><span id="accGanho">R$ 0,00</span></div>
+            <div class="financial-item">LUCRO<br><span id="accLucro">R$ 0,00</span></div>
+        </div>
+        <div class="perda-box">PERDA TOTAL: <span id="valPerda">0</span> unid.</div>
+    </div>
+
+    <!-- 2. VENDAS E REPOSIÇÃO -->
+    <div class="section">
+        <h2>Vendas e Reposição</h2>
+        <p style="font-weight: 800; font-size: 12px; margin-bottom: 10px;">SELECIONAR LOJA</p>
+        <div id="vendaLogoContainer"></div>
+        <select id="selLojaVenda" onchange="renderLojaVenda()" style="width: 100%; margin-bottom: 15px;"></select>
+        
+        <div class="table-container">
+            <table id="tabVenda">
+                <thead>
+                    <tr><th>Sabor</th><th>Repo/Val</th><th>Preço</th><th>Retirada</th><th>Pago</th></tr>
+                </thead>
+                <tbody id="tbodyVenda"></tbody>
+            </table>
+        </div>
+        <button class="btn-full" onclick="addLinhaVenda()">+ Adicionar Sabor para Reposição</button>
+        <div style="text-align: right; font-weight: 900; font-size: 14px; margin: 10px 0;">TOTAL DA NOTA: R$ <span id="totalVendaLoja">0,00</span></div>
+        <button class="btn-register" onclick="registrarVenda()">Registrar Movimentação</button>
+
+        <hr>
+        <h2>Produtos Atuais na Loja</h2>
+        <div class="table-container">
+            <table id="tabProdutosLoja">
+                <thead><tr><th>Sabores</th><th>Qtd</th><th>Validade</th></tr></thead>
+                <tbody id="tbodyProdutosLoja"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 3. ESTOQUE -->
+    <div class="section">
+        <h2>Estoque Geral (Pronta Entrega)</h2>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Sabores</th><th>Qtd</th><th>Validade</th></tr></thead>
+                <tbody id="tbodyEstoqueGeral"></tbody>
+            </table>
+        </div>
+        <hr>
+        <h2>Produção (Entrada de Insumos)</h2>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Item</th><th>Qtd</th><th>R$ Preço</th><th>Compra</th><th>Uso</th></tr></thead>
+                <tbody id="tbodyProducao"></tbody>
+            </table>
+        </div>
+        <button class="btn-full" onclick="addLinhaProducao()">+ Adicionar Insumo</button>
+
+        <h2>Quantia Fabricada</h2>
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Doce / Sabor</th><th>Qtd</th><th>Validade</th></tr></thead>
+                <tbody id="tbodyQuantiaFeita"></tbody>
+            </table>
+        </div>
+        <button class="btn-full" onclick="addLinhaQuantiaFeita()">+ Adicionar Doce Pronto</button>
+        <button class="btn-register" onclick="registrarProducao()">Registrar Produção no Estoque</button>
+    </div>
+
+    <!-- 4. HISTÓRICO -->
+    <div class="section">
+        <h2>Histórico / Dados da Loja</h2>
+        <div id="histLogoContainer"></div>
+        <select id="selLojaHist" onchange="renderLojaHist()" style="width: 100%; margin-bottom: 15px;"></select>
+
+        <div class="table-container">
+            <table>
+                <thead><tr><th>Sabores</th><th>Qtd</th><th>Validade</th></tr></thead>
+                <tbody id="tbodyHistProdutos"></tbody>
+            </table>
+        </div>
+
+        <div class="financial-item" style="margin-bottom: 10px; background: #fff;"><strong>DÉBITO PENDENTE:</strong> <span id="histDevendo" style="color: red;">R$ 0,00</span></div>
+        <div class="financial-item" style="background: #fff; margin-bottom: 15px;"><strong>CONTATOS:</strong> <span id="histPessoas">---</span></div>
+        
+        <button class="btn-full" onclick="editarLoja()">Editar Informações Manuais</button>
+        <hr>
+        <button class="btn-full" style="background: var(--accent-green);" onclick="abrirModal()">+ Cadastrar Nova Loja</button>
+    </div>
+
+    <script>
+        // --- BANCO DE DADOS LOCAL ---
+        let db = {
+            lojas: [],
+            estoqueGeral: [],
+            financeiro: { curGasto: 0, curGanho: 0, accGasto: 0, accGanho: 0, perda: 0 }
+        };
+
+        // --- TEMA ---
+        function toggleTheme() { document.body.classList.toggle('dark-mode'); }
+
+        // --- MODAL E CADASTRO DE LOJA ---
+        function abrirModal() { 
+            document.getElementById('modalLoja').style.display = 'block'; 
+            document.getElementById('overlay').style.display = 'block'; 
+        }
+        function fecharModal() { 
+            document.getElementById('modalLoja').style.display = 'none'; 
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('lojaNome').value = "";
+            document.getElementById('lojaPessoas').value = "";
+            document.getElementById('lojaLogo').value = "";
+        }
+
+        function salvarNovaLoja() {
+            const nome = document.getElementById('lojaNome').value;
+            const pessoas = document.getElementById('lojaPessoas').value;
+            const fileInput = document.getElementById('lojaLogo');
+
+            if (!nome) { alert("O nome da loja é obrigatório!"); return; }
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    criarObjetoLoja(nome, pessoas, e.target.result);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                criarObjetoLoja(nome, pessoas, null);
+            }
+        }
+
+        function criarObjetoLoja(nome, pessoas, logoBase64) {
+            const novaLoja = { 
+                id: Date.now(), 
+                nome, 
+                pessoas: pessoas || "Não informado", 
+                logo: logoBase64, 
+                devendo: 0, 
+                produtosLoja: [], 
+                status: 'NÃO' 
+            };
+            db.lojas.push(novaLoja);
+            atualizarInterfacesLojas();
+            fecharModal();
+        }
+
+        function atualizarInterfacesLojas() {
+            const grid = document.getElementById('gridLojas');
+            grid.innerHTML = '';
+            db.lojas.forEach(loja => {
+                const div = document.createElement('div');
+                div.className = `store-item ${loja.status === 'FEITO' ? 'done' : ''}`;
+                const imgTag = loja.logo ? `<img src="${loja.logo}">` : `<div style="font-size:24px">🏪</div>`;
+                div.innerHTML = `${imgTag}<span>${loja.nome}</span>`;
+                div.onclick = () => {
+                    loja.status = (loja.status === 'FEITO') ? 'NÃO' : 'FEITO';
+                    atualizarInterfacesLojas();
+                };
+                grid.appendChild(div);
+            });
+            
+            const options = db.lojas.map(l => `<option value="${l.id}">${l.nome}</option>`).join('');
+            const placeholder = '<option value="">-- Selecione uma Loja --</option>';
+            document.getElementById('selLojaVenda').innerHTML = placeholder + options;
+            document.getElementById('selLojaHist').innerHTML = placeholder + options;
+        }
+
+        // --- PRODUÇÃO ---
+        function addLinhaProducao() {
+            const tbody = document.getElementById('tbodyProducao');
+            const row = tbody.insertRow();
+            row.innerHTML = `<td><input type="text" placeholder="Ex: Açúcar"></td><td><input type="number" value="0"></td><td><input type="number" step="0.01" value="0"></td><td><input type="number" value="0"></td><td><input type="number" value="0"></td>`;
+        }
+
+        function addLinhaQuantiaFeita() {
+            const tbody = document.getElementById('tbodyQuantiaFeita');
+            const row = tbody.insertRow();
+            row.innerHTML = `<td><input type="text" class="doce-sabor" placeholder="Ex: Tradicional"></td><td><input type="number" class="doce-qtd" value="0"></td><td><input type="date" class="doce-val"></td>`;
+        }
+
+        function registrarProducao() {
+            const insumosRows = document.querySelectorAll('#tbodyProducao tr');
+            const docesRows = document.querySelectorAll('#tbodyQuantiaFeita tr');
+            
+            let gastoTotal = 0;
+            let temUso = false;
+            let temDoce = false;
+
+            insumosRows.forEach(row => { 
+                const preco = parseFloat(row.querySelectorAll('input')[2].value) || 0;
+                const uso = parseFloat(row.querySelectorAll('input')[4].value) || 0;
+                if(uso > 0) temUso = true;
+                gastoTotal += preco; 
+            });
+
+            docesRows.forEach(row => {
+                const sabor = row.querySelector('.doce-sabor').value;
+                const qtd = parseInt(row.querySelector('.doce-qtd').value) || 0;
+                const val = row.querySelector('.doce-val').value;
+                if(sabor && qtd > 0 && val) {
+                    temDoce = true;
+                    db.estoqueGeral.push({ sabor, quantidade: qtd, validade: val });
+                }
+            });
+
+            if(!temUso || !temDoce) { alert("Preencha o Uso dos insumos e a Quantia Feita (com validade)!"); return; }
+
+            db.financeiro.curGasto += gastoTotal;
+            document.getElementById('tbodyProducao').innerHTML = '';
+            document.getElementById('tbodyQuantiaFeita').innerHTML = '';
+            renderEstoqueGeral(); renderFinanceiro();
+            alert("Produção registrada no estoque com sucesso!");
+        }
+
+        function renderEstoqueGeral() {
+            const tbody = document.getElementById('tbodyEstoqueGeral');
+            tbody.innerHTML = '';
+            db.estoqueGeral.forEach(item => {
+                if(item.quantidade > 0) {
+                    const row = tbody.insertRow();
+                    row.innerHTML = `<td>${item.sabor}</td><td>${item.quantidade}</td><td>${item.validade}</td>`;
+                }
+            });
+        }
+
+        // --- VENDAS ---
+        function addLinhaVenda() {
+            const tbody = document.getElementById('tbodyVenda');
+            const row = tbody.insertRow();
+            let options = db.estoqueGeral.map((item, idx) => `<option value="${idx}">${item.sabor} (Val: ${item.validade})</option>`).join('');
+            row.innerHTML = `
+                <td><select class="venda-sabor-idx"><option value="">--</option>${options}</select></td>
+                <td><input type="number" class="venda-repo-qtd" oninput="calcVendaTotal()" placeholder="Qtd"></td>
+                <td><select class="venda-valor" onchange="calcVendaTotal()"><option value="4.5">4,50</option><option value="5.5">5,50</option><option value="8.0">8,00</option></select></td>
+                <td><input type="number" class="venda-ret-qtd" placeholder="Qtd"></td>
+                <td><input type="number" step="0.01" class="venda-pago" value="0"></td>`;
+        }
+
+        function calcVendaTotal() {
+            let total = 0;
+            document.querySelectorAll('#tbodyVenda tr').forEach(row => {
+                total += (parseInt(row.querySelector('.venda-repo-qtd').value) || 0) * (parseFloat(row.querySelector('.venda-valor').value) || 0);
+            });
+            document.getElementById('totalVendaLoja').innerText = total.toFixed(2).replace('.', ',');
+        }
+
+        function registrarVenda() {
+            const id = document.getElementById('selLojaVenda').value;
+            if (!id) { alert("Selecione uma loja primeiro!"); return; }
+            
+            const loja = db.lojas.find(l => l.id == id);
+            const rows = document.querySelectorAll('#tbodyVenda tr');
+            
+            rows.forEach(row => {
+                const idx = row.querySelector('.venda-sabor-idx').value;
+                if(idx === "") return;
+                
+                const qtd = parseInt(row.querySelector('.venda-repo-qtd').value) || 0;
+                const preco = parseFloat(row.querySelector('.venda-valor').value);
+                const pago = parseFloat(row.querySelector('.venda-pago').value) || 0;
+                const ret = parseInt(row.querySelector('.venda-ret-qtd').value) || 0;
+
+                // Estoque
+                db.estoqueGeral[idx].quantidade -= qtd;
+                
+                // Loja
+                loja.produtosLoja.push({ 
+                    sabor: db.estoqueGeral[idx].sabor, 
+                    quantidade: qtd, 
+                    validade: db.estoqueGeral[idx].validade 
+                });
+
+                // Financeiro
+                const totalDevido = qtd * preco;
+                if(pago < totalDevido) loja.devendo += (totalDevido - pago);
+                db.financeiro.curGanho += pago;
+                db.financeiro.perda += ret;
+            });
+
+            document.getElementById('tbodyVenda').innerHTML = '';
+            calcVendaTotal(); renderEstoqueGeral(); renderFinanceiro(); renderLojaVenda();
+            alert("Venda e reposição concluída!");
+        }
+
+        function renderLojaVenda() {
+            const id = document.getElementById('selLojaVenda').value;
+            const container = document.getElementById('vendaLogoContainer');
+            const tbody = document.getElementById('tbodyProdutosLoja');
+            tbody.innerHTML = ''; container.innerHTML = '';
+            if(!id) return;
+            const loja = db.lojas.find(l => l.id == id);
+            if(loja.logo) container.innerHTML = `<img src="${loja.logo}" class="logo-preview-circle">`;
+            loja.produtosLoja.forEach(p => {
+                const row = tbody.insertRow();
+                row.innerHTML = `<td>${p.sabor}</td><td>${p.quantidade}</td><td>${p.validade}</td>`;
+            });
+        }
+
+        function renderLojaHist() {
+            const id = document.getElementById('selLojaHist').value;
+            const container = document.getElementById('histLogoContainer');
+            const tbody = document.getElementById('tbodyHistProdutos');
+            tbody.innerHTML = ''; container.innerHTML = '';
+            if(!id) return;
+            const loja = db.lojas.find(l => l.id == id);
+            if(loja.logo) container.innerHTML = `<img src="${loja.logo}" class="logo-preview-circle">`;
+            loja.produtosLoja.forEach(p => {
+                const row = tbody.insertRow();
+                row.innerHTML = `<td>${p.sabor}</td><td>${p.quantidade}</td><td>${p.validade}</td>`;
+            });
+            document.getElementById('histDevendo').innerText = `R$ ${loja.devendo.toFixed(2).replace('.',',')}`;
+            document.getElementById('histPessoas').innerText = loja.pessoas;
+        }
+
+        function editarLoja() {
+            const id = document.getElementById('selLojaHist').value;
+            if(!id) return;
+            const loja = db.lojas.find(l => l.id == id);
+            const d = prompt("Ajustar valor da dívida (R$):", loja.devendo);
+            if(d !== null) loja.devendo = parseFloat(d) || 0;
+            const p = prompt("Editar contatos/colaboradores:", loja.pessoas);
+            if(p !== null) loja.pessoas = p;
+            renderLojaHist(); renderLojaVenda();
+        }
+
+        function renderFinanceiro() {
+            document.getElementById('curGasto').innerText = `R$ ${db.financeiro.curGasto.toFixed(2).replace('.',',')}`;
+            document.getElementById('curGanho').innerText = `R$ ${db.financeiro.curGanho.toFixed(2).replace('.',',')}`;
+            document.getElementById('curLucro').innerText = `R$ ${(db.financeiro.curGanho - db.financeiro.curGasto).toFixed(2).replace('.',',')}`;
+            document.getElementById('accGasto').innerText = `R$ ${db.financeiro.accGasto.toFixed(2).replace('.',',')}`;
+            document.getElementById('accGanho').innerText = `R$ ${db.financeiro.accGanho.toFixed(2).replace('.',',')}`;
+            document.getElementById('accLucro').innerText = `R$ ${(db.financeiro.accGanho - db.financeiro.accGasto).toFixed(2).replace('.',',')}`;
+            document.getElementById('valPerda').innerText = db.financeiro.perda;
+        }
+
+        function registrarTotaisAno() {
+            if(confirm("Deseja fechar esta produção e zerar os valores atuais para o acumulado?")) {
+                db.financeiro.accGasto += db.financeiro.curGasto;
+                db.financeiro.accGanho += db.financeiro.curGanho;
+                db.financeiro.curGasto = 0; db.financeiro.curGanho = 0;
+                renderFinanceiro(); 
+                alert("Valores transferidos para o Acumulado!");
+            }
+        }
+    </script>
+</body>
+</html>
